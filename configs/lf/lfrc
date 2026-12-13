@@ -42,17 +42,17 @@ cmd trashClear &{{
 
 # Abrir archivos
 cmd open &{{
-	case $(file --mime-type -Lb $f) in
-		text/*) lf -remote "send $id \$nvim \$fx";;
-        image/*) lf -remote "send $id \$feh --auto-zoom \$fx &";;
-        audio/*) lf -remote "send $id \$mpv --audio-display=no \$fx";;
+    case $(file --mime-type -Lb "$f") in
+        text/*) lf -remote "send $id \$nvim \"\$fx\"";;
+        image/*) lf -remote "send $id \$feh --auto-zoom \"\$fx\" &";;
+        audio/*) lf -remote "send $id \$mpv --audio-display=no \"\$fx\"";;
         video/*) setsid -f mpv "$f" -quiet >/dev/null 2>&1 ;;
-        application/pdf*) setsid -f mupdf "$fx" >/dev/null 2>&1 ;;
-		*) xdg-open "$f"
+        application/pdf*) setsid -f mupdf "$f" >/dev/null 2>&1 ;;
+        *) xdg-open "$f" ;;
 
         #/*) lf -remote "send $id \$ \$fx";; # abrir dentro de lf
         #/*) setsid -f command "$fx" -quiet >/dev/null 2>&1 ;; # abrir fuera de lf
-	esac
+    esac
 }}
 
 # Comprimir archivos
